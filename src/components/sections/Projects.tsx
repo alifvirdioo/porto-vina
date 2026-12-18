@@ -99,16 +99,20 @@ export function Projects() {
           <div className="grid gap-10 md:grid-cols-2 md:divide-x md:divide-ink/15">
             {publications.map((pub, i) => (
               <article key={pub.href} className={`grid grid-cols-[120px_1fr] gap-5 sm:grid-cols-[150px_1fr] ${i === 1 ? "md:pl-10" : ""}`}>
-                <div style={{ perspective: 900 }}>
+                {/* The flat wrapper watches the viewport; the folded cover alone has almost no area. */}
+                <motion.div
+                  initial="hidden"
+                  whileInView="show"
+                  viewport={{ once: true, amount: 0.2 }}
+                  style={{ perspective: 900 }}
+                >
                   <motion.a
                     href={pub.href}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`${t(ui.readArticle)}: ${pub.title}`}
-                    initial={{ rotateX: -80, opacity: 0 }}
-                    whileInView={{ rotateX: 0, opacity: 1 }}
+                    variants={{ hidden: { rotateX: -80, opacity: 0 }, show: { rotateX: 0, opacity: 1 } }}
                     whileHover={{ y: -6, rotate: -1.5 }}
-                    viewport={{ once: true, amount: 0.4 }}
                     transition={{ type: "spring", stiffness: 90, damping: 14, delay: i * 0.15 }}
                     style={{ transformOrigin: "top center" }}
                     className="block overflow-hidden rounded-md bg-white p-1 shadow-[0_20px_40px_-20px_rgba(18,18,18,0.55)]"
@@ -122,7 +126,7 @@ export function Projects() {
                       className="h-auto w-full"
                     />
                   </motion.a>
-                </div>
+                </motion.div>
                 <div>
                   <p className="flex flex-wrap items-center gap-2">
                     <span className="rounded-full bg-ink px-3 py-1 font-sans text-[11px] font-bold tracking-wider text-white">{pub.index}</span>

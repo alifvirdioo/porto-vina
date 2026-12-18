@@ -123,7 +123,7 @@ function ExperienceCard({ item, featured, onOpen }: { item: ExperienceItem; feat
                 key={i}
                 initial={{ opacity: 0, x: -16 }}
                 whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, amount: 0.8 }}
+                viewport={{ once: true, amount: 0.5 }}
                 transition={{ delay: i * 0.08 }}
                 className="flex gap-3 font-serif text-[15px] leading-relaxed text-graphite"
               >
